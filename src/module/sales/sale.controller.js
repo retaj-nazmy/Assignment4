@@ -31,7 +31,7 @@ router.get("/get-all-sales",(req,res)=>{
 //3
 router.get("/get-sale-by-id",(req,res)=>{
     let {productId} = req.query;
-    connection.execute(`select * from sales where productId = '${productId}'` , (err , result)=>{
+    connection.execute(`select * from sales join products on sales.productId = products.id where productId = ${productId} ` , (err , result)=>{
         if(err){
             console.log(err);
             
